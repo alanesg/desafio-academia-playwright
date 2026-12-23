@@ -43,6 +43,13 @@ When('consulto a conta pela API sem token', async ({ request, ctx }) => {
   ctx.corpo = await ctx.resposta.json();
 });
 
+//eu criei o adiciono saldo 
+When('adiciono o saldo R$ {int} pela API', async({request, ctx}) => {
+  const contaApi = new ContaApi(request);
+  ctx.resposta = await contaApi.adicionarSaldo();
+  ctx.corpo = await ctx.resposta.json();
+})
+
 Then('a API responde com o status {int}', async ({ ctx }, status) => {
   expect(ctx.resposta.status()).toBe(status);
 });
