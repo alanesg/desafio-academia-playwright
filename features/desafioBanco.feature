@@ -1,5 +1,4 @@
 #language: pt
-//TESTAR PELA TELA!!
 
 @desafio
 Funcionalidade: Depósito no banco QA
