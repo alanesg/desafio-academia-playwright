@@ -44,11 +44,20 @@ When('consulto a conta pela API sem token', async ({ request, ctx }) => {
 });
 
 //eu criei o adiciono saldo 
-When('adiciono o saldo R$ {int} pela API', async({request, ctx}) => {
+Given('que acesso a plataforma do Banco QA', async ({ request, ctx }) => {
+  ctx.usuario = gerarUsuario();
+  const usuariosApi = new UsuariosApi(request);
+  const resposta = await usuariosApi.cadastrar(ctx.usuario);
+  expect(resposta.status()).toBe(201);
+});
+
+When('adiciono um valor de R$ {int} pela API', async ({request, ctx}) => {
   const contaApi = new ContaApi(request);
-  ctx.resposta = await contaApi.adicionarSaldo();
-  ctx.corpo = await ctx.resposta.json();
-})
+  ctx.resposta = await ContaApi.adicionarSaldo();
+  ctx.corpo = await ctx.resposta.json
+});
+
+
 
 Then('a API responde com o status {int}', async ({ ctx }, status) => {
   expect(ctx.resposta.status()).toBe(status);

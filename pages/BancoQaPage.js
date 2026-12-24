@@ -1,9 +1,11 @@
 export class BancoQaPage {
   constructor(page) {
     this.page = page;
-    this.texto = page.getByText('Banco QAFluxos bancáriosAtualizar saldo');
+    this.titulo = page.getByRole('heading', { name: 'Fluxos bancários' })
     this.saldo = page.getByText('Saldo disponívelR$');
-    this.limiteCredito = getByText('Limite de créditoR$');
-    this.mensagem = page.getByText('Adicione saldo para sua pró');
+    this.adicionarSaldo = getByRole('heading', { name: 'Adicionar saldo' });
+    this.campoAdicionarSaldo = getByText('Valor do depósito');
+    this.botaoAdicionar = getByTestId('deposit-submit')
+    this.mensagem = page.getByText('Saldo adicionado com sucesso');
   }
 }

@@ -5,5 +5,5 @@
   "cucumberautocomplete.strictGherkinValidation": false,
 
   // Academia: recursos de IA do VS Code desligados (IA é proibida no desafio)
-  "chat.disableAIFeatures": false
+  "chat.disableAIFeatures": true
 }
