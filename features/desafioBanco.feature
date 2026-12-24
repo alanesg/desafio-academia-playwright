@@ -9,5 +9,5 @@ Funcionalidade: Depósito no banco QA
   Cenário: Depositar pela tela
   Dado que acesso a plataforma
   E faço login com o meu usuário do arquivo .env
-  Quando abro o Banco QA e deposito 100 com descrição depósito teste via tela
+  Quando abro o Banco QA deposito 100 com descrição depósito teste via tela
   Então vejo a mensagem "Saldo adicionado com sucesso."

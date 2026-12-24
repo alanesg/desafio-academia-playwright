@@ -16,8 +16,7 @@ export class ContaApi {
   //adiciona saldo À conta
   async adicionarSaldo() {
     return await this.request.post('/api/banking/deposits', {
-      headers: { Authorization: `Bearer ${token}`},
+      data: { "amount": 100, "description": 'sucesso' }
     });
   }
-
 }

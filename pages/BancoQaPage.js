@@ -3,19 +3,19 @@ export class BancoQaPage {
   constructor(page) {
     this.page = page;
     this.texto = page.getByText('Banco QAFluxos bancáriosAtualizar saldo');
-    this.saldo = page.getByText('Saldo disponívelR$');
-    this.adicionarSaldo = page.getByRole('heading', { name: 'Adicionar saldo' });
-    this.campoAdicionar = page.getByText('Valor do depósito');
-    this.botaoDeposito = page.getByRole('button', {name: 'Adicionar saldo'});
+    this.saldoDisponivel = page.getByText('Saldo disponívelR$');
+    this.adicionarSaldo = page.getByText('paragraph', {name: 'Adicione saldo para sua própria conta abaixo.'});
+    this.campoValorDeposito = page.getByText('text',{ name: 'Valor do depósito'});
+    this.botaoAdicionarSaldo = page.getByRole('button', {name: 'Adicionar saldo'});
     this.mensagem = page.getByText('Saldo adicionado com sucesso');
   }
 
-  async preencher(saldo, texto) {
-    await this.saldo.fill(saldo);
-    await this.campoAdicionar.fill(texto);
+  async preencher(saldo, mensagem) {
+    await this.campoValorDeposito.fill(saldo);
+    await this.mensagem.fill(mensagem);
   }
 
   async depositar() {
-    await this.botaoDeposito.click()
+    await this.botaoAdicionarSaldo.click()
   }
 }
