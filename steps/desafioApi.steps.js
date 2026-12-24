@@ -8,7 +8,7 @@ Given('que faço o login pela API com o usuário do arquivo .env', async ({reque
     const usuariosApi = new UsuariosApi(request);
     ctx.resposta = await usuariosApi.login(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
     ctx.corpo = await ctx.resposta.json();
-    ctx.token = ctx.corpo.acessToken;
+    ctx.token = ctx.corpo.accessToken;
 });
 
 //Vai depositar e me retornar uma mensagem

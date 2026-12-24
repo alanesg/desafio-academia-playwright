@@ -13,10 +13,11 @@ export class ContaApi {
     return await this.request.get('/api/banking/account');
   }
   
-  //adiciona saldo À conta
-  async adicionarSaldo() {
+  //adiciona saldo À conta com token
+  async adicionarSaldo(token, saldo, sucesso) {
     return await this.request.post('/api/banking/deposits', {
-      data: { "amount": 100, "description": 'sucesso' }
+      headers:{ Authorization: `Bearer ${token}` },
+      data: { "amount": saldo, "description": sucesso }
     });
   }
 }
