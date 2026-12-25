@@ -17,7 +17,7 @@ export class BancoQaPage {
   }
 
   //preenche o valor desejado para o depósito
-  async preencher(saldo, ) {
+  async preencher(saldo ) {
     await this.campoValorDeposito.fill(saldo);
   }
 
